@@ -64,8 +64,26 @@ public class Courier {
         }
     }
 
+    /** Couriers are identified by their ID. */
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) {
+            return true;
+        }
+        if (!(other instanceof Courier)) {
+            return false;
+        }
+        return courierId.equals(((Courier) other).courierId);
+    }
+
+    @Override
+    public int hashCode() {
+        return courierId.hashCode();
+    }
+
     @Override
     public String toString() {
-        return courierId + " - " + name;
+        return courierId + " - " + name + " | " + (onDuty ? "on duty" : "off duty")
+                + " | " + activeShipments + "/" + MAX_ACTIVE_SHIPMENTS + " shipments";
     }
 }
