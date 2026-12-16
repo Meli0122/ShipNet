@@ -4,11 +4,7 @@ import java.util.Locale;
 
 import shipnet.enums.ServiceLevel;
 
-/**
- * A letter. Pricing rule (proposed, see README):
- *   base 1.00 EUR for up to 50g, +0.50 EUR for each further started 50g,
- *   +2.00 EUR if certified; the result is multiplied by the service level.
- */
+
 public class Letter extends Shipment {
 
     public static final int MAX_WEIGHT_GRAMS = 2000;
