@@ -17,6 +17,7 @@ ShipNet is a small console program for the front desk of a courier company. The 
 
 ## Team
 
+
 | Name | GitHub | Main area |
 |---|---|---|
 | Melisa Dashja | [Meli0122]| `Shipment`, `Letter`, `Parcel`, `ShipmentStatus`, project setup |
