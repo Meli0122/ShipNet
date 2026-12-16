@@ -1,9 +1,6 @@
 package shipnet.model;
 
-/**
- * A postal address. Immutable: once created it never changes, so all fields
- * are final and there are no setters. A customer who moves gets a new Address.
- */
+
 public class Address {
 
     private final String street;
