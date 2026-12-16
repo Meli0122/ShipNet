@@ -1,9 +1,5 @@
 package shipnet.enums;
 
-/**
- * Delivery service options. Every constant carries real values:
- * a label, a price multiplier and an estimated number of delivery days.
- */
 public enum ServiceLevel {
     STANDARD("Standard", 1.0, 5),
     EXPRESS("Express", 1.5, 2),
