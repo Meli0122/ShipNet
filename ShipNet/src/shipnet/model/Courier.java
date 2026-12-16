@@ -1,9 +1,5 @@
 package shipnet.model;
 
-/**
- * A delivery employee. The courier owns its own availability rule:
- * it must be on duty and may carry at most MAX_ACTIVE_SHIPMENTS shipments at once.
- */
 public class Courier {
 
     public static final int MAX_ACTIVE_SHIPMENTS = 3;
