@@ -1,12 +1,5 @@
 package shipnet.model;
 
-/**
- * A person who can send or receive shipments.
- *
- * The id identifies the customer, so it is final and has no setter, and
- * equals() and hashCode() use only the id. Name, phone and address may change,
- * so they have setters that validate the new value.
- */
 public class Customer implements Comparable<Customer> {
 
     private final int id;
