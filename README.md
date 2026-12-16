@@ -11,12 +11,9 @@
 
 **Team NEX** · Java OOP course · Sprint 1
 
-ShipNet is a small console program for the front desk of a courier company. The clerk registers customers, letters and parcels, gets a price for each one, hands it to a courier and follows it until it is delivered or sent back.
-
 ---
 
 ## Team
-
 
 | Name | GitHub | Main area |
 |---|---|---|
@@ -33,6 +30,7 @@ ShipNet is a Java-based shipment management system that simulates the daily oper
 ## Who Uses It
 
 Courier company employees or clerks use the system to organize customer information, register letters and parcels, manage deliveries and track shipments.
+
 ---
 
 ## Tech and tools
@@ -47,7 +45,6 @@ Courier company employees or clerks use the system to organize customer informat
 | **Claude (AI assistant)** | Reviewing our code against the brief. Details in [How we used AI](#how-we-used-ai). |
 
 ---
-
 ## How to run
 
 You need Java 8 or newer.
@@ -70,6 +67,7 @@ cd ShipNet
 mkdir bin -Force
 javac -d bin (Get-ChildItem -Recurse src -Filter *.java).FullName
 java -cp bin shipnet.Main
+
 ```
 
 The program starts with some sample data already loaded: three customers, two couriers and three shipments. `SN0001` is waiting for a courier, `SN0002` is already on the road with courier `C01`, and `SN0003` is a certified overnight letter.
@@ -92,7 +90,6 @@ The program starts with some sample data already loaded: three customers, two co
 10. List couriers
  0. Exit
 ```
-
 A few things worth knowing:
 
 - **Assign courier** only works on a shipment that is still *Registered* and has no courier. The courier has to be on duty and can carry at most 3 shipments at a time.
@@ -107,7 +104,6 @@ REGISTERED ──► IN_TRANSIT ──► OUT_FOR_DELIVERY ──► DELIVERED
                    │                 │
                    └────► RETURNED ◄─┘
 ```
-
 ---
 
 ## Screenshots
@@ -306,11 +302,9 @@ classDiagram
   Shipment --> "1" ShipmentStatus
   Customer *-- "1" Address
 ```
-
 How to read it: a filled diamond means the owner creates and controls the other object, a hollow one means it only keeps a list of them, and the hollow triangle means "extends". `Main`, `SampleData` and `Validator` are left out to keep the picture readable.
 
 ---
-
 ## How We Used AI
 
 We used AI during the project as a tool to help us with different parts of the work. It was useful for reviewing the code, understanding the requirements and improving the overall organization of the project.
