@@ -18,8 +18,8 @@
 | Name | GitHub | Main area |
 |---|---|---|
 | Melisa Dashja | [Meli0122]| `Shipment`, `Letter`, `Parcel`, `ShipmentStatus`, project setup |
-| Morena Dokolli | [morenadokolli24-del] | `Customer`, `Address`, `Courier`, console|
-| Helios Cukaj | [HeliosCukaj]| `PostOffice`, `ServiceLevel`, sample data |
+| Morena Dokolli | [morenadokolli24-del] | `Customer`, `Address`, `Courier`, |
+| Helios Cukaj | [HeliosCukaj]| `PostOffice`, `ServiceLevel`, `sample data` and `console` |
 
 Repository: https://github.com/Meli0122/ShipNet
 
