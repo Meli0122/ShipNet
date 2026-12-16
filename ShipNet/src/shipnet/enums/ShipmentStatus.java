@@ -1,13 +1,5 @@
 package shipnet.enums;
 
-/**
- * The stages of a shipment. The enum also knows which status changes are
- * allowed, so the rule lives in one place.
- *
- * REGISTERED -> IN_TRANSIT -> OUT_FOR_DELIVERY -> DELIVERED
- *                   |               |
- *                   +--> RETURNED <-+
- */
 public enum ShipmentStatus {
     REGISTERED("Registered"),
     IN_TRANSIT("In transit"),
