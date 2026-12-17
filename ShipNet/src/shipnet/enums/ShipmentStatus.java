@@ -22,7 +22,6 @@ public enum ShipmentStatus {
         return this == DELIVERED || this == RETURNED;
     }
 
-    /** Returns true if a shipment may move from this status to {@code next}. */
     public boolean canChangeTo(ShipmentStatus next) {
         switch (this) {
             case REGISTERED:
