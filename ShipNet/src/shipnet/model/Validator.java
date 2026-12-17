@@ -1,9 +1,6 @@
 package shipnet.model;
 
-/**
- * Small helper used by the model classes so that every constructor and setter
- * rejects invalid values in the same way (with IllegalArgumentException).
- */
+
 final class Validator {
 
     private Validator() {
