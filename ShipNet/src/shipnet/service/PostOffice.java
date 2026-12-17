@@ -12,12 +12,6 @@ import shipnet.model.Letter;
 import shipnet.model.Parcel;
 import shipnet.model.Shipment;
 
-/**
- * The post office owns every customer, courier and shipment. Other classes
- * never reach into these lists: the getters return copies, and every change
- * goes through a method here, which delegates the rule to the object it
- * concerns (Shipment, Courier).
- */
 public class PostOffice {
 
     private final String name;
@@ -154,10 +148,7 @@ public class PostOffice {
         findShipment(number).updateStatus(status);
     }
 
-    /**
-     * Sum of all prices. The loop runs over List&lt;Shipment&gt;; each call to
-     * calculatePrice() uses the Letter or Parcel base-price rule (polymorphism).
-     */
+  
     public double calculateTotal() {
         double total = 0;
         for (Shipment shipment : shipments) {
