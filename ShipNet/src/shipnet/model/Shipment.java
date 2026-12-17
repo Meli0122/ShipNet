@@ -6,14 +6,7 @@ import java.util.Locale;
 import shipnet.enums.ServiceLevel;
 import shipnet.enums.ShipmentStatus;
 
-/**
- * Abstract parent of every shipment. It holds the data and rules shared by
- * Letter and Parcel. The subclasses decide how a price is calculated and how
- * they describe themselves (polymorphism).
- *
- * A shipment is identified by its tracking number, so equals() and hashCode()
- * are based only on that field.
- */
+
 public abstract class Shipment {
 
     private final String trackingNumber;
@@ -38,38 +31,25 @@ public abstract class Shipment {
         this.courier = null;
     }
 
-    // ----- methods every subclass must implement (overridden) -----
 
-    /** Name of the shipment type, e.g. "Letter". */
     public abstract String getTypeName();
 
-    /** Short type-specific description, e.g. weight and options. */
+    
     public abstract String getDetails();
 
-    /** Price before the service level is applied. Each subclass has its own rule. */
     public abstract double calculateBasePrice();
 
-    // ----- shared behaviour -----
 
-    /**
-     * Final price for this shipment's own service level. Written once here:
-     * it calls the overridden calculateBasePrice(), so Java runs the Letter or
-     * Parcel rule without any instanceof check.
-     */
     public final double calculatePrice() {
         return calculatePriceFor(serviceLevel);
     }
 
-    /** Price this shipment would cost with a different service level (for comparisons). */
+   
     public double calculatePriceFor(ServiceLevel level) {
         Validator.requireNonNull(level, "Service level");
         return round(calculateBasePrice() * level.getPriceMultiplier());
     }
 
-    /**
-     * Assigns a courier. Rule that needs both objects to agree: the shipment must
-     * still be REGISTERED without a courier, and the courier must be available.
-     */
     public void assignCourier(Courier newCourier) {
         Validator.requireNonNull(newCourier, "Courier");
         if (status != ShipmentStatus.REGISTERED) {
@@ -80,11 +60,10 @@ public abstract class Shipment {
             throw new IllegalStateException("Shipment " + trackingNumber
                     + " already has courier " + courier.getName() + ".");
         }
-        newCourier.takeShipment(); // throws if the courier is not available
+        newCourier.takeShipment(); 
         this.courier = newCourier;
     }
 
-    /** Moves the shipment to the next status if the change is allowed. */
     public void updateStatus(ShipmentStatus next) {
         Validator.requireNonNull(next, "Status");
         if (!status.canChangeTo(next)) {
@@ -97,7 +76,7 @@ public abstract class Shipment {
         }
         status = next;
         if (status.isFinal() && courier != null) {
-            courier.releaseShipment(); // the courier is free again
+            courier.releaseShipment();
         }
     }
 
@@ -128,8 +107,6 @@ public abstract class Shipment {
     public ShipmentStatus getStatus() {
         return status;
     }
-
-    /** The assigned courier, or null if none has been assigned yet. */
     public Courier getCourier() {
         return courier;
     }
