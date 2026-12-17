@@ -4,12 +4,7 @@ import java.util.Locale;
 
 import shipnet.enums.ServiceLevel;
 
-/**
- * A parcel. Pricing rule (proposed, see README):
- *   base 4.00 EUR + 1.80 EUR per chargeable kg (the larger of the real weight and
- *   the volumetric weight L*W*H/5000), +3.00 EUR if fragile; the result is
- *   multiplied by the service level.
- */
+
 public class Parcel extends Shipment {
 
     public static final double MAX_WEIGHT_KG = 30.0;
