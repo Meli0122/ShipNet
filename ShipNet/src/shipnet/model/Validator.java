@@ -29,7 +29,6 @@ final class Validator {
     }
 
     static double requireDoubleInRange(double value, double min, double max, String fieldName) {
-        // written this way so that NaN is rejected too
         if (!(value >= min && value <= max)) {
             throw new IllegalArgumentException(
                     fieldName + " must be between " + min + " and " + max + ".");
